@@ -1,0 +1,1 @@
+Welcome to PyQt6extn wiki pages
