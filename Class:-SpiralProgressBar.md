@@ -1,9 +1,8 @@
 SpiralProgressBar Class provides a fully customizable (Max. 6) Concentric Round ProgressBar. See below.
 
-
-
-
 # Synopsis
+![](https://anjalp.github.io/PySide2extn/pages/assets/spb/spb_demo.png)
+![](https://anjalp.github.io/PySide2extn/pages/assets/spb/spb_schem.png)
 
 ## Functions
 [def spb_setMaximumSize(width, height)](https://anjalp.github.io/PySide2extn/pages/class/spbClass#pyside2qtwidgtesspiralprogressbarspb_setmaximumsizewidth-height)
@@ -44,8 +43,8 @@ SpiralProgressBar Class provides a fully customizable (Max. 6) Concentric Round 
 [def spb_setPathHidden(bool)](https://anjalp.github.io/PySide2extn/pages/class/spbClass#pyside2qtwidgtesspiralprogressbarspb_setpathhiddenbool)
 
 [def spb_pathColor(color tuple)](https://anjalp.github.io/PySide2extn/pages/class/spbClass#pyside2qtwidgtesspiralprogressbarspb_pathcolorcolor-tuple)
-Detailed Description
 
+# Detailed Description
 
 A progress bar is used to give the user an indication of the progress of an operation and to reassure them that the application is still running. A Spiral Progress bar does the same function with the progress indicated moves in a circular pattern.
 
@@ -56,7 +55,7 @@ Spiral Progress Bar uses the concept of steps, You set it up by specifying the m
 You can specify the minimum and the maximum number of steps with spb_setMinimum() and spb_setMaximum() The current number of steps is set with spb_setValue(). Each of this function takes a tuple as input containing the respective values (e.g.: spiral progress bar with default no. of round progress bars of 3, minimum as (0, 0, 0), maximum as (100, 100, 100), and value as (12, 75, 86), and so the spiral progress bar displays the following percentage 12%, 75%, 86% from outward to inwards respectively) in order. The progress bar can be rewound to the beginning with spb_reset()
 
 Naming Convention
-As the PySide2/PyQt5 library is so big and most of the common name is occupied by the various methods in the class, I was limited to use a custom name for the methods in the SpiralProgressBar class, so I decided to go for a prefix at the beginning of each method name so that it is easy to remember. So to modify the spiral progress bar style, text, color, etc each time, the method name has to be called with a prefix of spb_. So the idea remains the same, eg: that if you want to set the maximum value of the progress bar, call the method spb_setMaximum() and pass the maximum tuple as an argument. This idea applies to all other methods used in this class.
+As the PyQt6  library is so big and most of the common name is occupied by the various methods in the class, I was limited to use a custom name for the methods in the SpiralProgressBar class, so I decided to go for a prefix at the beginning of each method name so that it is easy to remember. So to modify the spiral progress bar style, text, color, etc each time, the method name has to be called with a prefix of spb_. So the idea remains the same, eg: that if you want to set the maximum value of the progress bar, call the method spb_setMaximum() and pass the maximum tuple as an argument. This idea applies to all other methods used in this class.
 
 The Spiral Progress Bar has 3 Parts: Line, Path, Number of Progress Bar, see below
 
@@ -90,59 +89,59 @@ Path Hidden: False
 Path Width: Same as the Line Width
 Path Color: ((179, 241, 215), (179, 241, 215), (179, 241, 215))
 Class spiralProgressBar()
-PySide2.QtWidgtes.spiralProgressBar.spb_setMaximumSize(width, height)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setMaximumSize(width, height)
 Parameters: width, height in int
 
 Set the maximum size of the progress bar by passing width and height as argument respectively. The maximum size correlates directly to the outermost concentric progress bar. By fixing the maximum size the user is limiting the size of the progress bar to the value entered, and when the window size decreases much lower than the user entered widget maximum the spiral progress bar automatically reduces the size (until the user manually specifies the minimum size of the widget).
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setMinimumSize(width, height)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setMinimumSize(width, height)
 Parameters : width, height in int
 
 Set the minimum size of the progress bar by passing width and height as argument respectively. By fixing the minimum size the user is limiting the minimum size of the progress bar to the value entered, and when the window size increases spiral progress bar automatically increases in size.
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setNoProgressBar(int)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setNoProgressBar(int)
 Parameters: Number of Concentric Progress Bar in int
 
 By default, the number of progress bar in the spiral progress bar is 3 but this can be increased by using this function. In this version, the maximum number of the progress bar in a single spiral progress bar is 6.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#3-initial-position)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setValue(value tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setValue(value tuple)
 Parameters: Value in tuple
 
 As each value of the progress bar needed to be controlled individually for maximum customizability, a simple approach is to pass the value of the whole spiral progress bar as a tuple, where the elements order matters, i.e. the first element in the tuple controls the outermost circle of the progress bar and the last element in the progress bar controls the innermost circle of the progress bar.(Refer to the above Naming Convention Section for more clarity).
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#2-maximum-minimum-and-range)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setMaximum(max tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setMaximum(max tuple)
 Parameters: Maximum Value as a tuple
 
 A function to set the maximum value of the progress bar. By default, it is set to 100. The user can individually customize the maximum for each circle in the progress bar. The function takes a tuple as an argument with elements corresponds to the maximum of each circle of the progress bar. Example: spb_setMaximum((100, 200, 300)) this makes the maximum value of the outermost progress bar to 100, middle progress bar to 200 and innermost progress bar to 300.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#2-maximum-minimum-and-range)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setMinimum(min tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setMinimum(min tuple)
 Parameters: Minimum Value as a tuple
 
 A function to set the minimum value of the progress bar. By default, the minimum value is 0 for all three circles. As same as setting the maximum given above the minimum also takes a tuple of minimum values of each concentric progress bar.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#2-maximum-minimum-and-range)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setRange(min tuple, max tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setRange(min tuple, max tuple)
 Parameters: Maximum and Minimum passed as a tuple
 
 This function makes life easy instead of using the maximum and minimum function(described above) this function achieves the same result in one go. The minimum and maximum are passed independently by different tuples. The format is similar to what is described.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#2-maximum-minimum-and-range)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setGap(int)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setGap(int)
 Parameters: Gap between the lines in int
 
 Normally the gap between the lines is set to default 2*line width, but users can override this by using this function. This function accepts int corresponding to the pixels gap between two lines.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#5-line-color-style-cap-path-color)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setInitialPos(position tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setInitialPos(position tuple)
 Parameters: Starting position of the Progress bar as tuple.
 
 There are 4 starting positions users can use they are: North, South, East, and West. Each concentric circles can be individually positioned by passing the position as a tuple. Example: spb_setInitialPos(('North', 'South', East)): See image Below
@@ -151,24 +150,24 @@ See [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#3-
 
 
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setGeometry(x, y)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setGeometry(x, y)
 Parameters: Position of the spiral progress bar: x and y in int
 
 The geometry function can be effectively used in cases when the user wants to customize the position of the spiral progress bar in the window. The default is (0, 0). The position corresponds to the upper corner of a square drawn over the outer circle of the spiral progress bar.
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setDirection(dir tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setDirection(dir tuple)
 Parameters: Direction as tuple
 
 Two ways the progress bar can move: Clockwise and AntiClockwise. Each of the circular progress bars directions can be independently set, by passing the direction as an element of the tuple.The Order of element corresponds to the outer to the inner combination.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#4-direction)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_reset()
+PyQt6.QtWidgtes.spiralProgressBar.spb_reset()
 Parameters: Nil
 
 This function resets the spiral progress bar to a minimum value i.e. to 0%.
 
-PySide2.QtWidgtes.spiralProgressBar.variableWidth(bool)
+PyQt6.QtWidgtes.spiralProgressBar.variableWidth(bool)
 Parameters: bool
 
 The width of each line can be specified by the spb_lineWidth() function but this sets the width to all the line elements. This can be made to change by this function, where if True then the width increases going from outer to the inner circles. The increment is set to 1px increment as default. But this can be changed using the function spb_widthIncrement see below.
@@ -182,42 +181,42 @@ The width increment is used in par with the variableWidth(), the default width i
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#6-variable-width-and-width-increment)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_lineWidth(int)
+PyQt6.QtWidgtes.spiralProgressBar.spb_lineWidth(int)
 Parameters: Width in int
 
 Line width is 5px default, which can be changed to any size by using this function. It accepts an int in px. Remember the width specified applies to all the concentric circles in the spiral progress bar and also the path of the spiral progress bar. Also, the gap between the lines is defined as 2*line Width by default.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#5-line-color-style-cap-path-color)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_lineColor(color tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_lineColor(color tuple)
 Parameters: Color in tuple
 
 The line color function resets the default line color of the progress bar to user-specified. It accepts a tuple with elements corresponding to the color of the line of each circles in the spiral progress bar. Each element should be in the format (R, G, B). Remember this function changes the color of the line only, path color should be set differently.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#5-line-color-style-cap-path-color)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_lineStyle(style tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_lineStyle(style tuple)
 Parameters: style string as an element of a tuple
 
 A total of 3 different line style is defined in the class, which are: SolidLine, DotLine, and DashLine. Each circle in the spiral progress bar can have anindependent style. the tuple passed contains the string of the style name with the specific order. Example: spb_lineStyle(('SolidLine', 'DotLine', 'DashLine'))
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#5-line-color-style-cap-path-color)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_lineCap(cap tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_lineCap(cap tuple)
 Parameters: Cap in tuple
 
 Two different caps are available in this class: RoundCap and the SquareCap. the default is RoundCap. Users need to pass a tuple containing the cap name as a string to this function. Example: spb_lineCap(('RoundCap', 'SquareCap', 'RoundCap'))
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#5-line-color-style-cap-path-color)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_setPathHidden(bool)
+PyQt6.QtWidgtes.spiralProgressBar.spb_setPathHidden(bool)
 Parameters: bool
 
 The path as default is visible, but users can override this and make the path hidden.
 
 See: [Example](https://anjalp.github.io/PySide2extn/pages/examples/spbExamples#7-hidden-path)
 
-PySide2.QtWidgtes.spiralProgressBar.spb_pathColor(color tuple)
+PyQt6.QtWidgtes.spiralProgressBar.spb_pathColor(color tuple)
 Parameters: Color in tuple
 
 Path color is set independently from the line color. Path color is similar to line color and is passed as a tuple containing element in the form (R, G, B).
